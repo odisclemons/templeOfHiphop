@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "RapLyrics",
+    "slug": "templeofhiphop",
+    "scheme": "raplyrics",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.copt.templeofhiphop"
+    },
+    "android": {
+      "package": "dev.copt.templeofhiphop",
+      "adaptiveIcon": {
+        "backgroundColor": "#0E0E12",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-audio"
+    ]
+  }
+}
