@@ -71,6 +71,32 @@ The CONNECT port rotates after a reboot or toggling Wireless debugging — grab 
 | `scripts/dev-wireless.sh` | git pull/rebase, then `wireless-run.sh` |
 | `scripts/deploy.sh` | interactive device menu, then deploy |
 
+## Troubleshooting
+
+**Expo Go shows "Failed to download remote update" (red screen).**
+The phone can't reach the Metro dev server to download the JS bundle — almost always a
+firewall blocking port **8081**. On this Arch box `firewalld` is active and the Wi-Fi
+adapter (`wlan0`) lives in the **`home`** zone, which doesn't open 8081 by default:
+
+```bash
+sudo firewall-cmd --zone=home --add-port=8081/tcp --permanent
+sudo firewall-cmd --reload
+```
+
+Then re-scan the QR. To confirm the phone can reach Metro, open
+`http://<your-LAN-ip>:8081/status` in the phone's browser — it should print
+`packager-status:running`. (Find your LAN ip with `ip -4 addr show wlan0`.)
+
+If you can't/won't touch the firewall, use a cloud tunnel instead (no LAN access needed):
+
+```bash
+npx expo start --tunnel        # first run offers to install @expo/ngrok
+```
+
+If Expo Go still refuses to load, make sure the **Expo Go app is up to date** — it must
+support this project's Expo SDK. If it's too old, run a dev build via
+`./scripts/wireless-run.sh` instead.
+
 ## Project layout
 
 ```
